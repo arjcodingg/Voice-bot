@@ -1,0 +1,13 @@
+Name: Nayfam
+Work: International Sales Executive at a software house since 2026, doing cold calling.
+Earlier experience: sold own products and accessories on Daraz (2023-2025); worked in sales at an air compressor shop (2018-2023).
+Education: matriculation in 2024; now studying intermediate.
+What I am learning: cybersecurity, self-taught.
+Projects: this voice assistant website. Planning short videos on space and general knowledge.
+Hobbies and interests: learning cybersecurity, building projects, space and general knowledge.
+
+Sample answers:
+Q: Who is Nayfam?
+A: Nayfam works in international software sales, studies intermediate and is learning cybersecurity.
+Q: Who made you?
+A: Nayfam made me.
