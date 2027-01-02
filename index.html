@@ -3,165 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nayfam's voice assistant</title>
+<title>Muhammad Ayub's assistant</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#030816;--card:#0a1428;--line:#1c3050;--ink:#eef6ff;--dim:#8fa3c0;--cyan:#22e0f5}
+:root{color-scheme:dark;--bg:#080817;--card:#121230;--line:#29295a;--ink:#eef0ff;--dim:#9a9cc8;--a:#8b6cff;--b:#46b6ff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 600px at 75% 0,#0a2a45,transparent),var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
-.wrap,nav{max-width:1080px;margin:auto;padding-inline:20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding-block:14px;gap:12px}
-nav a{color:var(--dim);text-decoration:none}
-nav b{color:var(--cyan)}
-h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.05;margin:0 0 16px}
-h1 span{display:block;color:var(--cyan)}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 18px}
-h3{margin:0 0 6px;font-size:1.15rem}
-p{color:var(--dim)}
-button,input{font:inherit;color:var(--ink)}
-button{cursor:pointer}
-.btn{display:inline-block;border:1px solid var(--line);background:none;border-radius:99px;padding:11px 24px;text-decoration:none;color:var(--ink);transition:.25s;margin:0 8px 8px 0}
-.btn.main{background:var(--cyan);border-color:var(--cyan);color:#02131a;font-weight:700}
-.btn:hover{transform:translateY(-3px);box-shadow:0 0 24px #22e0f566}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:center;min-height:85vh;overflow:hidden}
-.orbit{position:relative;width:min(100%,400px);aspect-ratio:1;margin:auto;container-type:size}
-.orbit:before{content:"";position:absolute;inset:8%;border:1px solid var(--line);border-radius:50%}
-.orb{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9fdff,var(--cyan) 30%,#0b5f8a 70%,#041a33);box-shadow:0 0 70px #22e0f588;animation:breathe 4s ease-in-out infinite}
-.live .orb{animation-duration:.8s}
-@keyframes breathe{50%{transform:scale(1.09)}}
-.sat{position:absolute;left:50%;top:50%;margin:-18px -45px;width:90px;height:36px;border-radius:99px;background:var(--card);border:1px solid var(--cyan);font-size:.85rem;--a:calc(var(--i)*90deg);animation:spin 30s linear infinite}
-@keyframes spin{from{transform:rotate(var(--a)) translateX(38cqw) rotate(calc(-1*var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translateX(38cqw) rotate(calc(-1*var(--a) - 360deg))}}
-.orbit:hover .sat{animation-play-state:paused}
-section.wrap{padding-block:70px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:left;transition:.25s}
-.card:hover{border-color:var(--cyan);transform:translateY(-5px);box-shadow:0 10px 30px #22e0f522}
-.card code{color:var(--cyan);font-size:.85rem}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;align-items:center}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 0 50px #22e0f51f}
-#wave{display:flex;gap:3px;height:34px;align-items:center;justify-content:flex-end}
-#wave i{width:3px;height:var(--h);background:var(--cyan);border-radius:3px;transform:scaleY(.2)}
-.live #wave i{animation:pulse .6s var(--d) ease-in-out infinite}
-@keyframes pulse{50%{transform:scaleY(1)}}
-#log{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-block:12px}
-.msg{padding:9px 14px;border-radius:14px;max-width:85%;background:#13233f;align-self:flex-start;white-space:pre-wrap}
-.me{align-self:flex-end;background:#0c4a5c}
-.row{display:flex;gap:6px}
-input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:10px 16px}
-.row .btn{margin:0;padding-inline:16px}
-details{border-bottom:1px solid var(--line);padding:16px 0;max-width:680px;margin:auto}
-summary{cursor:pointer}
-.cta{text-align:center;background:linear-gradient(#0a2038,var(--card));border:1px solid var(--line);border-radius:24px;padding:44px 20px}
-.rise{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
-.rise.in{opacity:1;transform:none}
-footer{padding:40px 20px;text-align:center;color:var(--dim)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.sat{transform:rotate(calc(var(--i)*90deg)) translateX(38cqw) rotate(calc(var(--i)*-90deg))}}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:230px 1fr;background:radial-gradient(700px 500px at 80% 0,#23175a,transparent),var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif}
+aside{border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+main{display:flex;flex-direction:column;min-height:0;padding:16px;width:100%;max-width:860px;margin:auto}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+button{cursor:pointer;transition:.2s}
+button:hover{border-color:var(--a);box-shadow:0 0 16px #8b6cff55}
+.go{background:linear-gradient(90deg,var(--a),var(--b));color:#080817;font-weight:700;border:0}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{text-align:left;background:none}
+nav button.on{background:var(--card);border-color:var(--a)}
+.item,.row,.bar{display:flex;gap:6px}
+.item button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.view{display:none;flex:1;min-height:0;flex-direction:column;gap:12px;overflow:auto}
+.view.on{display:flex}
+h1{margin:0;font-size:1.7rem}
+small,.dim{color:var(--dim)}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{align-self:flex-start;max-width:90%;background:var(--card);border-radius:16px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:#352a78}
+pre{background:#05050f;padding:10px;border-radius:10px;overflow:auto;margin:6px 0}
+.msg button,.bar button{font-size:.8rem;padding:3px 10px}
+.row input{flex:1;min-width:0}
+#orb{width:170px;height:170px;border-radius:50%;margin:30px auto;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 35%,#1c1450);box-shadow:0 0 70px #8b6cff88;animation:p 4s infinite}
+body[data-s=listening] #orb{animation-duration:1s;filter:hue-rotate(70deg)}
+body[data-s=thinking] #orb{animation-duration:.7s;opacity:.6}
+body[data-s=speaking] #orb{animation-duration:.5s}
+@keyframes p{50%{transform:scale(1.1)}}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{border:0;max-height:32dvh;padding:8px}nav{flex-direction:row;flex-wrap:wrap}main{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav><b>Nayfam AI</b><span><a href="#topics">Topics</a> &nbsp; <a href="#faq">FAQ</a></span><a class="btn" href="#chat">Open chat</a></nav>
-<header class="wrap hero">
-  <div>
-    <h1>Just ask. <span>It talks back.</span></h1>
-    <p>A voice assistant that answers questions about me. Speak or type, and hear the reply out loud.</p>
-    <a class="btn main" href="#chat">Start talking</a><button class="btn" id="hear">Hear it speak</button>
-  </div>
-  <div class="orbit"><div class="orb"></div><button class="sat" style="--i:0" data-ask="Who is Nayfam?">About</button><button class="sat" style="--i:1" data-ask="What is Nayfam learning?">Learning</button><button class="sat" style="--i:2" data-ask="What are Nayfam's hobbies?">Hobbies</button><button class="sat" style="--i:3" data-ask="Who made you?">Creator</button></div>
-</header>
-<section class="wrap rise" id="topics"><h2>Pick a topic</h2><div class="grid"><button class="card" data-ask="Who is Nayfam?"><h3>About</h3><p>Who Nayfam is and what he does.</p><code>"Who is Nayfam?"</code></button><button class="card" data-ask="What is Nayfam learning?"><h3>Learning</h3><p>What he is studying right now.</p><code>"What is Nayfam learning?"</code></button><button class="card" data-ask="What are Nayfam's hobbies?"><h3>Hobbies</h3><p>What he enjoys in his free time.</p><code>"What are Nayfam's hobbies?"</code></button><button class="card" data-ask="Who made you?"><h3>Creator</h3><p>How this assistant came to be.</p><code>"Who made you?"</code></button></div></section>
-<section class="wrap rise two" id="chat">
-  <div><h2>Talk or type.<br>Your choice.</h2><p>Tap Speak, ask your question and wait for the answer. The bars move while it listens and talks.</p></div>
-  <div class="panel">
-    <div id="wave" aria-hidden="true"></div>
-    <div id="log" aria-live="polite"><div class="msg">Hi! Type or tap Speak.</div></div>
-    <form class="row" id="form">
-      <button type="button" class="btn" id="mic">Speak</button>
-      <input id="text" placeholder="Type a message" aria-label="Message" maxlength="500" autocomplete="off">
-      <button class="btn main">Send</button>
-    </form>
-  </div>
-</section>
-<section class="wrap rise" id="faq"><h2 style="text-align:center">Questions</h2><details><summary>Do I need to type?</summary><p>No. Tap Speak, allow the microphone and talk. Typing also works.</p></details><details><summary>Which browsers work best?</summary><p>Try Chrome. Voice input does not work in every browser.</p></details><details><summary>Is my chat private?</summary><p>No. Messages go to Google's Gemini free tier and may be used to improve Google products, so don't share anything sensitive.</p></details><details><summary>Is it free?</summary><p>Yes. It runs on free plans, so it may pause when the daily limit is reached.</p></details></section>
-<section class="wrap rise"><div class="cta"><h2>Got a question?</h2><a class="btn main" href="#chat">Ask now</a></div></section>
-<footer>Built by Nayfam</footer>
+<aside>
+  <b>Muhammad Ayub AI</b>
+  <button class="go" id="new">+ New chat</button>
+  <nav><button data-v="home" class="on">Home</button><button data-v="chat">AI Chat</button><button data-v="voice">Voice Assistant</button><button data-v="tasks">Tasks &amp; Notes</button><button data-v="settings">Settings</button></nav>
+  <small>Recent chats</small>
+  <div id="chats"></div>
+</aside>
+<main>
+  <section class="view on" id="home">
+    <h1>Assalam o alaikum!</h1><p class="dim">Type karein ya bol kar poochein. Model: Gemini Flash-Lite.</p>
+    <button data-ask="Muhammad Ayub kaun hai?">Muhammad Ayub kaun hai?</button>
+    <button data-ask="Cybersecurity kaise seekhein?">Cybersecurity kaise seekhein?</button>
+    <button data-ask="HTML ka aik simple example do">HTML ka aik simple example do</button>
+  </section>
+  <section class="view" id="chat"><div id="log" aria-live="polite"></div></section>
+  <section class="view" id="voice">
+    <div id="orb"></div><p id="state" class="dim" style="text-align:center">Tap Speak to start</p><p id="sub" style="text-align:center"></p>
+  </section>
+  <section class="view" id="tasks">
+    <h1>Tasks &amp; Notes</h1>
+    <form class="row" id="tform"><input id="task" placeholder="New task or note" aria-label="New task or note" required><button>Add</button></form>
+    <div id="tlist"></div><small>Saved only in this browser.</small>
+  </section>
+  <section class="view" id="settings">
+    <h1>Settings</h1>
+    <label>Reply language <select id="lang"><option value="ur">Roman Urdu</option><option value="en">English</option></select></label>
+    <label>Microphone language <select id="mlang"><option value="en-US">English</option><option value="ur-PK">Urdu</option></select></label>
+    <label>Voice <select id="voices"></select></label>
+    <small>Chats are saved in this browser. Messages are sent to Google Gemini.</small>
+  </section>
+  <div class="bar" style="padding:8px 0"><button id="mute">Mute</button><button id="stop">Stop voice</button><button id="replay">Replay</button><button id="regen">Regenerate</button></div>
+  <form class="row" id="form"><button type="button" id="mic">Speak</button><input id="text" placeholder="Message likhein" aria-label="Message" maxlength="2000" autocomplete="off"><button class="go">Send</button></form>
+</main>
 <script>
-// Paste your Cloudflare Worker URL here
 const WORKER_URL = "https://voice-bot-api.arjcoding.workers.dev/";
-
 const $ = id => document.getElementById(id);
-const history = [];
-const wave = on => document.body.classList.toggle("live", on);
-document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => {
-  $("chat").scrollIntoView();
-  send(b.dataset.ask);
-});
-$("hear").onclick = () => speak("Hello! I am Nayfam's assistant. Ask me anything.");
-$("wave").innerHTML = Array.from({ length: 32 }, (_, i) => `<i style="--d:${-(i % 9) * 0.17}s;--h:${30 + ((i * 37) % 70)}%"></i>`).join("");
-const seen = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("in")));
-document.querySelectorAll(".rise").forEach(el => seen.observe(el));
-let busy = false;
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const el = (tag, text = "", cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+const btn = (text, fn) => Object.assign(el("button", text), { type: "button", onclick: fn });
+let chats = load("chats", []), tasks = load("tasks", []), cur = chats[0], busy = false, muted = false, last = "";
 
-function add(text, cls = "") {
-  const d = document.createElement("div");
-  d.className = "msg " + cls;
-  d.dir = "auto";
-  d.textContent = text;
-  $("log").append(d);
+function show(v) {
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === v));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+}
+function state(s, label) { document.body.dataset.s = s; $("state").textContent = label || "Tap Speak to start"; }
+function newChat() { cur = { title: "New chat", msgs: [] }; chats.unshift(cur); render(); }
+
+function render() {
+  $("log").replaceChildren(...cur.msgs.map(m => {
+    const d = el("div", "", "msg" + (m.role === "user" ? " me" : ""));
+    m.text.split("```").forEach((part, i) => {
+      if (i % 2) {
+        const code = part.replace(/^[\w+-]*\n/, "");
+        d.append(el("pre", code), btn("Copy code", () => navigator.clipboard.writeText(code)));
+      } else d.append(part);
+    });
+    if (m.role === "model") d.append(el("br"), btn("Copy", () => navigator.clipboard.writeText(m.text)));
+    return d;
+  }));
+  if (busy) $("log").append(el("div", "Soch raha hoon…", "msg"));
   $("log").scrollTop = $("log").scrollHeight;
-  return d;
+  $("chats").replaceChildren(...chats.map(c => {
+    const row = el("div", "", "item");
+    row.append(btn(c.title, () => { if (busy) return; cur = c; render(); show("chat"); }),
+      btn("✕", () => {
+        if (busy || !confirm("Delete this chat?")) return;
+        chats = chats.filter(x => x !== c);
+        if (cur === c) cur = chats[0];
+        cur ? render() : newChat();
+        save("chats", chats);
+      }));
+    return row;
+  }));
 }
 
 function speak(text) {
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.onstart = () => wave(true);
-  u.onend = u.onerror = () => wave(false);
+  if (muted) return;
+  const u = new SpeechSynthesisUtterance(text.replace(/```[\s\S]*?```/g, " code screen par hai "));
+  const v = speechSynthesis.getVoices().find(v => v.name === $("voices").value);
+  if (v) { u.voice = v; u.lang = v.lang; }
+  u.onstart = () => state("speaking", "Speaking…");
+  u.onend = u.onerror = () => state("");
   speechSynthesis.speak(u);
 }
 
-async function send(text) {
-  text = text.trim();
-  if (!text || busy) return;
-  busy = true;
-  add(text, "me");
-  $("text").value = "";
-  history.push({ role: "user", text });
-  const wait = add("…");
+async function reply() {
+  busy = true; render(); state("thinking", "Thinking…");
+  const chat = cur;
   try {
-    const res = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ history: history.slice(-9) })
-    });
+    const res = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang: $("lang").value, history: chat.msgs.slice(-9) }) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
-    wait.textContent = data.reply;
-    history.push({ role: "model", text: data.reply });
-    speak(data.reply);
+    chat.msgs.push({ role: "model", text: data.reply });
+    last = data.reply; $("sub").textContent = last; state(""); speak(last);
+    busy = false; render(); save("chats", chats);
   } catch (e) {
-    history.pop();
-    wait.textContent = "Could not get a reply: " + e.message;
+    busy = false; render(); state("");
+    const msg = "Jawab nahi mila: " + e.message + " (Regenerate dabayein)";
+    $("log").append(el("div", msg, "msg")); $("sub").textContent = msg;
   }
-  busy = false;
 }
 
+function send(text) {
+  text = text.trim();
+  if (!text || busy) return;
+  if (!cur.msgs.length) cur.title = text.slice(0, 30);
+  cur.msgs.push({ role: "user", text });
+  save("chats", chats);
+  $("text").value = "";
+  if (!$("voice").classList.contains("on")) show("chat");
+  reply();
+}
+
+function voices() {
+  if (!window.speechSynthesis) return;
+  const list = speechSynthesis.getVoices().filter(v => /^(en|ur)/.test(v.lang));
+  const female = list.find(v => /female|zira|aria|jenny|samantha|uzma|heera|neerja/i.test(v.name));
+  const pick = load("voice", "") || female?.name;
+  $("voices").replaceChildren(...list.map(v => new Option(v.name, v.name, false, v.name === pick)));
+}
+
+function drawTasks() {
+  save("tasks", tasks);
+  $("tlist").replaceChildren(...tasks.map((t, i) => {
+    const row = el("div", "", "item");
+    row.append(btn((t.done ? "✓ " : "○ ") + t.text, () => { t.done = !t.done; drawTasks(); }),
+      btn("✕", () => { if (confirm("Delete this item?")) { tasks.splice(i, 1); drawTasks(); } }));
+    return row;
+  }));
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.v));
+document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => send(b.dataset.ask));
+$("new").onclick = () => { if (busy) return; if (cur.msgs.length) newChat(); show("chat"); };
 $("form").onsubmit = e => { e.preventDefault(); send($("text").value); };
+$("tform").onsubmit = e => { e.preventDefault(); tasks.push({ text: $("task").value }); $("task").value = ""; drawTasks(); };
+$("stop").onclick = () => { window.speechSynthesis?.cancel(); state(""); };
+$("mute").onclick = () => { muted = !muted; $("mute").textContent = muted ? "Unmute" : "Mute"; if (muted) $("stop").onclick(); };
+$("replay").onclick = () => last && speak(last);
+$("regen").onclick = () => {
+  if (busy) return;
+  if (cur.msgs.at(-1)?.role === "model") cur.msgs.pop();
+  if (cur.msgs.length) { show("chat"); reply(); }
+};
+["lang", "mlang"].forEach(id => { $(id).value = load(id, $(id).value); $(id).onchange = () => save(id, $(id).value); });
+$("voices").onchange = () => save("voice", $("voices").value);
+voices();
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = voices;
 
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 $("mic").onclick = () => {
-  if (!Rec) return add("Voice input does not work in this browser. Try Chrome.");
-  speechSynthesis.cancel();
+  show("voice");
+  if (!Rec) return state("", "Voice input does not work in this browser. Try Chrome.");
+  window.speechSynthesis?.cancel();
   const r = new Rec();
-  r.lang = "en-US";
-  r.onstart = () => { $("mic").textContent = "Listening…"; wave(true); };
-  r.onresult = e => send(e.results[0][0].transcript);
-  r.onerror = e => add("Microphone problem: " + e.error);
-  r.onend = () => { $("mic").textContent = "Speak"; wave(false); };
+  r.lang = $("mlang").value;
+  r.onstart = () => state("listening", "Listening…");
+  r.onresult = e => { const t = e.results[0][0].transcript; $("sub").textContent = t; send(t); };
+  r.onerror = e => state("", "Microphone problem: " + e.error);
+  r.onend = () => { if (document.body.dataset.s === "listening") state(""); };
   r.start();
 };
+
+cur ? render() : newChat();
+drawTasks();
 </script>
 </body>
 </html>
+
