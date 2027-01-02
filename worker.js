@@ -16,15 +16,17 @@ export default {
     if (request.headers.get("Origin") !== env.SITE_ORIGIN) return out({ error: "Not allowed" }, 403);
 
     try {
-      const { history } = await request.json();
+      const { history, lang } = await request.json();
       const contents = history.slice(-9).map(m => ({
         role: m.role === "model" ? "model" : "user",
-        parts: [{ text: String(m.text).slice(0, 1000) }]
+        parts: [{ text: String(m.text).slice(0, 4000) }]
       }));
       const k = await fetch(env.KNOWLEDGE_URL);
       const knowledge = k.ok ? await k.text() : "";
-      const system = `You are Nayfam's assistant. Reply in English only, in 1-3 short sentences, no markdown.
-Use these notes for questions about Nayfam. If the answer is not there, say you don't know.
+      const language = lang === "en" ? "English" : "Roman Urdu (Urdu written with English letters). Never use Urdu or Hindi script";
+      const system = `You are Muhammad Ayub's assistant, a helpful general assistant. Always reply in ${language}.
+Keep answers short and clear. Put any code inside triple backtick blocks; otherwise use plain text.
+For questions about Muhammad Ayub (also called Nayfam), use only the notes below. If they don't say, say you don't know.
 
 ${knowledge}`;
 
@@ -45,3 +47,4 @@ ${knowledge}`;
     }
   }
 };
+
